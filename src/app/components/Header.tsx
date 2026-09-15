@@ -26,6 +26,8 @@ export default function Header() {
     { name: 'Insurance', href: '/insurance' },
     { name: 'Services', href: '/services' },
     { name: 'Blog', href: '/blog' },
+    { name: 'Patient Portal', href: 'https://mycw142.ecwcloud.com/portal19925/jsp/100mp/login_otp.jsp' },
+    { name: 'Pay Bill', href: 'https://www.healowpay.com/HealowPay/jsp/healow/login.jsp' },
   ];
 
   // Announcement is shown unless this visitor already dismissed it.
@@ -159,26 +161,32 @@ export default function Header() {
         {/* Floating Glass Bar Navigation (desktop) */}
         <nav className="hidden lg:flex items-center justify-center absolute left-1/2 -translate-x-1/2 z-10">
           <div
-            className={`flex items-center gap-1 p-1.5 rounded-full backdrop-blur-md border transition-all duration-300 ${isTransparent
-              ? 'bg-black/25 border-white/20 shadow-lg'
-              : 'bg-slate-900/10 border-slate-200/60 shadow-sm'
-              }`}
+            className={`flex items-center gap-1 p-1.5 rounded-full backdrop-blur-md border transition-all duration-300 ${
+              isTransparent
+                ? 'bg-black/25 border-white/20 shadow-lg'
+                : 'bg-slate-900/10 border-slate-200/60 shadow-sm'
+            }`}
           >
             {navLinks.map((link) => {
+              const isExternal = link.href.startsWith('http');
               const isActive =
-                pathname === link.href ||
-                (link.href !== '/' && pathname.startsWith(link.href));
+                !isExternal &&
+                (pathname === link.href ||
+                  (link.href !== '/' && pathname.startsWith(link.href)));
 
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 ease-in-out whitespace-nowrap ${isActive
-                    ? 'bg-white text-brand shadow-md scale-100'
-                    : isTransparent
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 ease-in-out whitespace-nowrap ${
+                    isActive
+                      ? 'bg-white text-brand shadow-md scale-100'
+                      : isTransparent
                       ? 'text-white/80 hover:text-white hover:bg-white/10'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-white/50'
-                    }`}
+                  }`}
                 >
                   {link.name}
                 </Link>
@@ -191,24 +199,25 @@ export default function Header() {
         <div className="hidden lg:flex items-center gap-3 shrink-0 z-10">
           <Link
             href="tel:4694420202"
-            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all duration-300 ${isTransparent
-              ? 'border-white/40 bg-white/15 text-white backdrop-blur-sm hover:border-white hover:bg-white/25'
-              : 'border-slate-200 bg-white/80 text-slate-800 hover:border-brand hover:text-brand'
-              }`}
+            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all duration-300 ${
+              isTransparent
+                ? 'border-white/40 bg-white/15 text-white backdrop-blur-sm hover:border-white hover:bg-white/25'
+                : 'border-slate-200 bg-white/80 text-slate-800 hover:border-brand hover:text-brand'
+            }`}
           >
             <Phone size={14} />
             <span>Call Us</span>
           </Link>
 
-<a
-  href="https://healow.com/apps/practice/texas-primary-pediatric-care-pllc-irving-tx-22218?v=2&t=1"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand via-brand-mid to-brand-soft text-white text-xs font-semibold rounded-xl hover:shadow-lg hover:shadow-brand/25 active:scale-[0.99] transition-all duration-200"
->
-  <Calendar size={14} />
-  <span>Book Appointment</span>
-</a>
+          <a
+            href="https://healow.com/apps/practice/texas-primary-pediatric-care-pllc-irving-tx-22218?v=2&t=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand via-brand-mid to-brand-soft text-white text-xs font-semibold rounded-xl hover:shadow-lg hover:shadow-brand/25 active:scale-[0.99] transition-all duration-200"
+          >
+            <Calendar size={14} />
+            <span>Book Appointment</span>
+          </a>
         </div>
 
         {/* Mobile/tablet controls */}
@@ -216,10 +225,11 @@ export default function Header() {
           <Link
             href="tel:4694420202"
             aria-label="Call us"
-            className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-300 ${isTransparent
-              ? 'border-white/40 bg-white/15 text-white backdrop-blur-sm hover:border-white hover:bg-white/25'
-              : 'border-slate-200 bg-white/80 text-slate-800 hover:border-brand hover:text-brand'
-              }`}
+            className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-300 ${
+              isTransparent
+                ? 'border-white/40 bg-white/15 text-white backdrop-blur-sm hover:border-white hover:bg-white/25'
+                : 'border-slate-200 bg-white/80 text-slate-800 hover:border-brand hover:text-brand'
+            }`}
           >
             <Phone size={16} />
           </Link>
@@ -228,12 +238,13 @@ export default function Header() {
             onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
-            className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-300 ${isMenuOpen
-              ? 'border-brand/30 bg-brand/10 text-brand'
-              : isTransparent
+            className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-300 ${
+              isMenuOpen
+                ? 'border-brand/30 bg-brand/10 text-brand'
+                : isTransparent
                 ? 'border-white/40 bg-white/15 text-white backdrop-blur-sm hover:border-white hover:bg-white/25'
                 : 'border-slate-200 bg-white/80 text-slate-800 hover:border-brand hover:text-brand'
-              }`}
+            }`}
           >
             {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -242,36 +253,44 @@ export default function Header() {
 
       {/* Mobile/tablet menu panel */}
       <div
-        className={`lg:hidden overflow-hidden bg-white border-t border-slate-200/60 transition-all duration-300 ease-in-out ${isMenuOpen ? 'max-h-[calc(100vh-4rem)] opacity-100' : 'max-h-0 opacity-0'
-          }`}
+        className={`lg:hidden overflow-hidden bg-white border-t border-slate-200/60 transition-all duration-300 ease-in-out ${
+          isMenuOpen ? 'max-h-[calc(100vh-4rem)] opacity-100' : 'max-h-0 opacity-0'
+        }`}
       >
         <nav className="flex flex-col px-4 sm:px-6 py-4 gap-1">
           {navLinks.map((link) => {
+            const isExternal = link.href.startsWith('http');
             const isActive =
-              pathname === link.href ||
-              (link.href !== '/' && pathname.startsWith(link.href));
+              !isExternal &&
+              (pathname === link.href ||
+                (link.href !== '/' && pathname.startsWith(link.href)));
 
             return (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors duration-200 ${isActive
-                  ? 'bg-gradient-to-r from-brand via-brand-mid to-brand-soft text-white'
-                  : 'text-slate-700 hover:bg-brand/10 hover:text-brand'
-                  }`}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-brand via-brand-mid to-brand-soft text-white'
+                    : 'text-slate-700 hover:bg-brand/10 hover:text-brand'
+                }`}
               >
                 {link.name}
               </Link>
             );
           })}
 
-          <Link
+          <a
             href="https://healow.com/apps/practice/texas-primary-pediatric-care-pllc-irving-tx-22218?v=2&t=1"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-3 flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-brand via-brand-mid to-brand-soft text-white text-sm font-semibold rounded-xl active:scale-[0.99] transition-transform duration-200"
           >
             <Calendar size={16} />
             <span>Book Appointment</span>
-          </Link>
+          </a>
         </nav>
       </div>
     </header>
