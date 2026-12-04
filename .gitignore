@@ -36,3 +36,11 @@ next-env.d.ts
 .claude/
 CLAUDE.md
 graphify-out/
+
+# Local credentials, archives, and logs
+*.pem
+*.key
+*.zip
+*.log
+.aws/
+deploy/certs/
