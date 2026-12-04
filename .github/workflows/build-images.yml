@@ -54,6 +54,32 @@ jobs:
       id-token: write
 
     steps:
+
+      - name: Show OIDC claims for trust-policy diagnosis
+        shell: bash
+        run: |
+          node <<'NODE'
+          (async () => {
+            const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+            url.searchParams.set("audience", "sts.amazonaws.com");
+
+            const response = await fetch(url, {
+              headers: {
+                Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`
+              }
+            });
+            if (!response.ok) throw new Error(`OIDC request failed: ${response.status}`);
+
+            const { value } = await response.json();
+            const claims = JSON.parse(Buffer.from(value.split(".")[1], "base64url"));
+            for (const key of ["sub", "ref", "aud"]) {
+              console.log(`${key}: ${JSON.stringify(claims[key])}`);
+            }
+          })().catch(error => {
+            console.error(error.message);
+            process.exitCode = 1;
+          });
+          NODE
       - name: Get temporary AWS credentials
         uses: aws-actions/configure-aws-credentials@v6.3.1
         with:
