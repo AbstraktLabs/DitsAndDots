@@ -36,7 +36,11 @@ const port = process.env.PORT || 3001;
 const dbUrl = (process.env.DATABASE_URL || "").trim();
 const poolConfig = {
   connectionString: dbUrl,
-  ssl: dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1') ? undefined : { rejectUnauthorized: false }
+  ssl: process.env.DATABASE_SSL === 'false'
+    ? false
+    : dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1')
+      ? undefined
+      : { rejectUnauthorized: false }
 };
 
 const pool = new pg.Pool(poolConfig);
@@ -44,7 +48,12 @@ const db = drizzle({ client: pool });
 
 // --- Admin Credential Helpers (scrypt salted hashing) ---
 const DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@ditsndots.com').trim().toLowerCase();
-const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const configuredAdminPassword = process.env.ADMIN_PASSWORD;
+if (process.env.NODE_ENV === 'production' &&
+    (!configuredAdminPassword?.trim() || configuredAdminPassword === 'admin123')) {
+  throw new Error('Set a strong ADMIN_PASSWORD before starting in production.');
+}
+const DEFAULT_ADMIN_PASSWORD = configuredAdminPassword || 'admin123';
 
 function hashPassword(plain: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
