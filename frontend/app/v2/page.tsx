@@ -44,7 +44,7 @@ import {
 } from "@/app/content";
 
 /** Base URL of the content API. */
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 /** The works carousel is all artwork, so CMS work is only worth swapping in
  *  when it actually carries images. The CMS holds unillustrated placeholder

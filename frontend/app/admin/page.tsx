@@ -30,7 +30,7 @@ import RoleModal from "./RoleModal";
 
 type Tab = "logos" | "position" | "capabilities" | "work" | "stats" | "process" | "people" | "testimonials" | "careers" | "faq" | "contact" | "settings";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

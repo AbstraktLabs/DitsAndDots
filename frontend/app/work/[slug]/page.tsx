@@ -21,7 +21,7 @@ import {
   mergeWithStaticProjects,
 } from "../../../lib/v2/workProjects";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 export default function IndividualWorkPage() {
   const params = useParams();

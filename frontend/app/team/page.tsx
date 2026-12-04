@@ -72,7 +72,7 @@ export default function TeamPage() {
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo(0, 0);
 
-    const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+    const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
     // 1. Instant render from client sessionStorage cache
     const cached = sessionStorage.getItem("abstrakt_content");
