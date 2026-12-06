@@ -63,7 +63,7 @@ const DEFAULT_CASE_STUDIES: Record<string, DefaultCaseStudyMeta> = {
     services: ["React", "Frontend", "UI/UX"],
     summary:
       "A high-performance public web application built for NCSC with real-time scheduling, member portals, and seamless multi-device accessibility.",
-    gallery: ["/images/work/ncsc_frontend.png", "/images/work/byterack.png"],
+    gallery: [],
     proofLinks: [
       { label: "View Live App", href: "https://www.ditsndots.io/" },
       { label: "Frontend Preview", href: "/images/work/ncsc_frontend.png" },
@@ -75,7 +75,7 @@ const DEFAULT_CASE_STUDIES: Record<string, DefaultCaseStudyMeta> = {
     services: ["SEO", "Digital Marketing", "Growth"],
     summary:
       "A full-funnel digital marketing and technical SEO campaign built for Noor to grow organic search visibility and high-intent customer acquisition.",
-    gallery: ["/images/work/noor.jpg", "/images/work/nexusai.png"],
+    gallery: [],
     proofLinks: [
       { label: "View Live Campaign", href: "https://www.ditsndots.io/" },
       { label: "Campaign Visual", href: "/images/work/noor.jpg" },
@@ -87,7 +87,7 @@ const DEFAULT_CASE_STUDIES: Record<string, DefaultCaseStudyMeta> = {
     services: ["Cloud", "Automation", "Software Dev"],
     summary:
       "Enterprise cloud automation and real-time operational control platform engineered for Byterack Aerolutiom Inc.",
-    gallery: ["/images/work/byterack.png", "/images/work/ncsc_frontend.png"],
+    gallery: [],
     proofLinks: [
       { label: "Visit Platform", href: "https://www.ditsndots.io/" },
       { label: "Dashboard Proof", href: "/images/work/byterack.png" },
@@ -99,7 +99,7 @@ const DEFAULT_CASE_STUDIES: Record<string, DefaultCaseStudyMeta> = {
     services: ["AI App", "Next.js", "UI/UX Design"],
     summary:
       "An AI-native workspace and intelligent automation platform designed to turn multi-model workflows into an effortless visual interface.",
-    gallery: ["/images/work/nexusai.png", "/images/work/byterack.png"],
+    gallery: [],
     proofLinks: [
       { label: "Launch Live Demo", href: "https://www.ditsndots.io/" },
       { label: "Interface Preview", href: "/images/work/nexusai.png" },
@@ -111,7 +111,7 @@ const DEFAULT_CASE_STUDIES: Record<string, DefaultCaseStudyMeta> = {
     services: ["POS System", "Full-Stack", "Inventory Sync"],
     summary:
       "A touch-optimized Point of Sale and real-time inventory management system engineered for fast on-site transactions.",
-    gallery: ["https://picsum.photos/seed/ncfc-posh/800/600", "/images/work/ncsc_frontend.png"],
+    gallery: [],
     proofLinks: [
       { label: "View Live System", href: "https://www.ditsndots.io/" },
     ],
@@ -122,7 +122,7 @@ const DEFAULT_CASE_STUDIES: Record<string, DefaultCaseStudyMeta> = {
     services: ["Architecture", "UI/UX", "Design System"],
     summary:
       "Unified enterprise architecture and interface design system enabling Commscope teams to visualize and deploy complex network topologies.",
-    gallery: ["https://picsum.photos/seed/cummscope/800/600", "/images/work/nexusai.png"],
+    gallery: [],
     proofLinks: [
       { label: "View Design System", href: "https://www.ditsndots.io/" },
     ],
@@ -192,9 +192,8 @@ export function getCaseStudyMeta(project: WorkProject): DefaultCaseStudyMeta {
 
 export function mergeWithStaticProjects(cmsProjects?: WorkProject[]): WorkProject[] {
   const staticList = (workContent.projects || []) as WorkProject[];
-  if (!Array.isArray(cmsProjects) || cmsProjects.length === 0) {
+  if (!Array.isArray(cmsProjects)) {
     return staticList;
   }
-  const validCms = cmsProjects.filter((p) => p && p.title && (p.image || p.thumbnailUrl || p.videoThumbnailUrl));
-  return validCms.length > 0 ? validCms : staticList;
+  return cmsProjects.filter((p) => Boolean(p && p.title));
 }

@@ -32,6 +32,7 @@ export default function IndividualWorkPage() {
   const [projects, setProjects] = useState<WorkProject[]>(() =>
     mergeWithStaticProjects((workContent.projects || []) as WorkProject[])
   );
+  const [cmsResolved, setCmsResolved] = useState(false);
   const [contact, setContact] = useState<typeof contactContent>(contactContent);
   const [backTarget, setBackTarget] = useState<"/" | "/work">("/work");
 
@@ -70,7 +71,8 @@ export default function IndividualWorkPage() {
           sessionStorage.setItem("ditsndots_content", JSON.stringify(data));
         } catch (e) {}
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setCmsResolved(true));
   }, [slug]);
 
   useLenis();
@@ -81,10 +83,12 @@ export default function IndividualWorkPage() {
     if (!projects.length) {
       return { currentProject: null, nextProject: null, prevProject: null };
     }
-    let idx = projects.findIndex(
+    const idx = projects.findIndex(
       (p, i) => getProjectSlug(p, i) === slug || String(p.id) === slug
     );
-    if (idx < 0) idx = 0;
+    if (idx < 0) {
+      return { currentProject: null, nextProject: null, prevProject: null };
+    }
 
     const current = projects[idx];
     const next = projects[(idx + 1) % projects.length];
@@ -92,7 +96,47 @@ export default function IndividualWorkPage() {
     return { currentProject: current, nextProject: next, prevProject: prev };
   }, [projects, slug]);
 
-  if (!currentProject) return null;
+  if (!currentProject) {
+    return (
+      <div
+        style={{
+          minHeight: "100vh",
+          background: "#F7F6F3",
+          color: "#0E0E0E",
+          fontFamily: bodyFont,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 16,
+          padding: 24,
+          textAlign: "center",
+        }}
+      >
+        {!cmsResolved ? (
+          <p style={{ fontSize: 15, color: "#5C5C58", fontWeight: 600 }}>Loading project…</p>
+        ) : (
+          <>
+            <h1 style={{ fontFamily: displayFont, fontSize: 28, fontWeight: 700, margin: 0 }}>
+              Project not found
+            </h1>
+            <Link
+              href={backTarget}
+              style={{
+                fontSize: 14,
+                fontWeight: 700,
+                color: "#0082C8",
+                textDecoration: "underline",
+                textUnderlineOffset: 4,
+              }}
+            >
+              {backTarget === "/" ? "Back to Home" : "Back to Works"}
+            </Link>
+          </>
+        )}
+      </div>
+    );
+  }
 
   const meta = getCaseStudyMeta(currentProject);
   const nextSlug = nextProject ? getProjectSlug(nextProject) : "ncsc-public-app";

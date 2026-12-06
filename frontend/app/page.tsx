@@ -83,7 +83,7 @@ export default function Home() {
         (cmsPillars || {}) as Record<string, { title?: string; label?: string } | null>
       );
       if (pillarValues.some((p) => p?.title || p?.label)) setCapabilities(data.capabilities);
-      if (hasIllustratedProjects(data?.work)) setWork(data.work);
+      if (Array.isArray(data?.work?.projects)) setWork(data.work);
       if (Array.isArray(data?.faq?.questions) && data.faq.questions.length) {
         setFaq({ ...(data.faq || {}), questions: data.faq.questions });
       }
