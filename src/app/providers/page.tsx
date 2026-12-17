@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -128,8 +129,38 @@ export default function ProvidersPage() {
       <Header />
 
       {/* Styled Header Title */}
-      <div className="relative bg-brand-mid min-h-[402px] md:min-h-[495px]">
-        <div className="pt-50 pb-[76px] md:pt-[250px] md:pb-[95px]">
+      <div className="relative bg-brand-mid min-h-[402px] md:min-h-[495px] overflow-hidden">
+        {/* Left hero illustration */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-[-4%] top-1/2 hidden w-[380px] max-w-[30vw] -translate-y-1/2 select-none lg:block xl:left-[-3%] xl:w-[460px]"
+        >
+          <Image
+            src="/images/hero-images/providers/medical_team_outline_bg_removed.png"
+            alt=""
+            width={1735}
+            height={906}
+            className="h-auto w-full"
+            priority
+          />
+        </div>
+
+        {/* Right hero illustration */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-4%] top-1/2 hidden w-[380px] max-w-[30vw] -translate-y-1/2 select-none lg:block xl:right-[-3%] xl:w-[460px]"
+        >
+          <Image
+            src="/images/hero-images/providers/2.svg"
+            alt=""
+            width={1744}
+            height={912}
+            className="h-auto w-full"
+            priority
+          />
+        </div>
+
+        <div className="relative z-10 pt-50 pb-[76px] md:pt-[250px] md:pb-[95px]">
           <div className="providers-header-content max-w-3xl mx-auto px-6 space-y-3 text-center">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.1] tracking-tight text-brand-deep">
               Meet Our <span className="text-slate-200">Providers</span>
@@ -141,7 +172,7 @@ export default function ProvidersPage() {
         </div>
 
         {/* Top Wave Divider */}
-        <div className="absolute bottom-0 left-0 w-full translate-y-[1px] leading-none overflow-hidden pointer-events-none z-0">
+        <div className="absolute bottom-0 left-0 w-full translate-y-[1px] leading-none overflow-hidden pointer-events-none z-10">
           <svg
             viewBox="0 0 1440 120"
             className="w-full h-[60px] md:h-[90px]"
