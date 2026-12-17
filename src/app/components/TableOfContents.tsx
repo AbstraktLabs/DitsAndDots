@@ -101,13 +101,21 @@ export default function TableOfContents({
     return () => observer.disconnect();
   }, [headings, scrollOffset]);
 
-  // Keep the active item visible inside the TOC's own scroll area.
+  // Keep the active item visible inside the TOC's own scroll area. Moves the
+  // list's scrollTop directly: scrollIntoView also scrolls the page, which on
+  // mobile (TOC stacked below the article) yanked readers down to the TOC.
   useEffect(() => {
-    if (!activeId || !listRef.current) return;
-    const link = listRef.current.querySelector<HTMLElement>(
-      `[data-toc-id="${activeId}"]`
-    );
-    link?.scrollIntoView({ block: 'nearest' });
+    const list = listRef.current;
+    if (!activeId || !list) return;
+    const link = list.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!link) return;
+    const listBox = list.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    if (linkBox.top < listBox.top) {
+      list.scrollTop -= listBox.top - linkBox.top;
+    } else if (linkBox.bottom > listBox.bottom) {
+      list.scrollTop += linkBox.bottom - listBox.bottom;
+    }
   }, [activeId]);
 
   const go = (e: React.MouseEvent, id: string) => {
