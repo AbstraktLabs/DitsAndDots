@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getPublicDoctors, getPublicServices, getPublicBlogPosts } from './lib/api';
+import { listBlogPosts, listDoctors, listServices } from './lib/cmsContent';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tppcare.com';
 
@@ -23,11 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/accessibility-notice`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  // A CMS outage must not fail the build, so each list degrades to empty.
+  // During an outage these keep the last good sitemap, or start empty at build.
   const [services, doctors, posts] = await Promise.all([
-    getPublicServices().catch(() => []),
-    getPublicDoctors().catch(() => []),
-    getPublicBlogPosts().catch(() => []),
+    listServices(),
+    listDoctors(),
+    listBlogPosts(100),
   ]);
 
   const serviceRoutes: MetadataRoute.Sitemap = services
@@ -49,7 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const postRoutes: MetadataRoute.Sitemap = posts
-    .filter((p) => p.slug)
+    // Posts hidden from search in the CMS must not be advertised here.
+    .filter((p) => p.slug && !p.noindex)
     .map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
       lastModified: p.publishedAt ? new Date(p.publishedAt) : now,

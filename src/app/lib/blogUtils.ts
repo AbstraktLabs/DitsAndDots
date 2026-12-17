@@ -53,6 +53,8 @@ export function formatBlogDate(dateStr?: string | null): string {
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return 'Recently published';
     return d.toLocaleDateString('en-US', {
+      // Fixed zone, so the server and every browser print the same date.
+      timeZone: 'America/Chicago',
       month: 'short',
       day: 'numeric',
       year: 'numeric',

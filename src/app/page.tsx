@@ -10,6 +10,15 @@ import GoogleReviewCarousel from './components/GoogleReviewCarousel';
 import AffiliationsSection from './components/Affilationsection';
 import Contact from './components/Contact';
 import MissionSection from './components/MissionSection';
+import { pageMetadata } from './lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Texas Primary & Pediatric Care | Irving & Celina, TX',
+  absoluteTitle: true,
+  description:
+    'Family medicine and pediatric care in Irving and Celina, Texas. Same-day appointments, most major insurance accepted. Call 469-442-0202.',
+  path: '/',
+});
 
 export default function Home() {
   return (

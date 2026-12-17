@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   description:
     "Family medicine and pediatric care in Irving and Celina, Texas. Same-day appointments, most major insurance accepted. Call 469-442-0202.",
-  alternates: { canonical: "/" },
+  // No canonical here: every page inherits it. See lib/seo.ts.
   robots: {
     index: true,
     follow: true,
@@ -47,7 +47,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: "Texas Primary & Pediatric Care",
     title: "Texas Primary & Pediatric Care | Irving & Celina, TX",
     description:

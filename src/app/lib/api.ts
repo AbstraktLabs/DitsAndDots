@@ -42,7 +42,18 @@ export interface BlogPost {
   authorImage?: string | null;
   status?: "draft" | "published" | null;
   publishedAt?: string | null;
+  updatedAt?: string | null;
   createdAt?: string | null;
+  // "Search and social" settings from the CMS post editor.
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  metaKeywords?: string | null;
+  metaAuthor?: string | null;
+  canonicalUrl?: string | null;
+  ogImage?: string | null;
+  noindex?: boolean | null;
+  nofollow?: boolean | null;
+  jsonLd?: { name?: string | null; content: string; order?: number }[] | null;
 }
 
 export interface Service {
@@ -50,6 +61,8 @@ export interface Service {
   title: string;
   name: string; // alias so item.title and item.name both work
   slug: string;
+  category?: string | null;
+  excerpt?: string | null;
   description?: string | null;
   price?: string | null;
   imageUrl?: string | null;
