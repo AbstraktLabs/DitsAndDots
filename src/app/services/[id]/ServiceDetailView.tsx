@@ -9,6 +9,7 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 import HeroTitle from "../../components/HeroTitle";
 import type { Service } from "../../lib/api";
 import { parseEditorJs } from "../../lib/editorParser";
+import { demoteH1 } from "../../lib/contentHtml";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -135,7 +136,7 @@ export default function ServiceDetailView({ service }: { service: Service }) {
         <div className="pt-2">
           <div
             className="text-slate-700 text-base sm:text-lg leading-relaxed space-y-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_h2]:mt-6 [&_h2]:mb-2 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-slate-900 [&_h3]:mt-4 [&_h3]:mb-1 [&_strong]:font-bold [&_strong]:text-slate-900 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:my-3 [&_li]:my-1"
-            dangerouslySetInnerHTML={{ __html: currentService.description || "" }}
+            dangerouslySetInnerHTML={{ __html: demoteH1(currentService.description || "") }}
           />
         </div>
       </section>

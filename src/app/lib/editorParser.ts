@@ -1,4 +1,5 @@
 import edjsParser, { type CustomParsers, type ParserConfig, type DeepPartial } from 'editorjs-parser';
+import { demoteH1 } from './contentHtml';
 
 const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL || 'http://localhost:3000';
 const FALLBACK_IMAGE =
@@ -104,6 +105,10 @@ export const edjsParserInstance = new edjsParser(parserConfig, customParsers);
  * Works for Blog, About, Services, Providers, etc.
  */
 export function parseEditorJs(rawContent?: string | null, fallbackText: string = ''): string {
+  return demoteH1(parseEditorJsRaw(rawContent, fallbackText));
+}
+
+function parseEditorJsRaw(rawContent?: string | null, fallbackText: string = ''): string {
   if (!rawContent || !rawContent.trim()) return fallbackText;
 
   // 1. Try parsing Editor.js JSON blocks with edjs-parser
