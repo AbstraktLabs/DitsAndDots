@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from 'react';
 import Link from 'next/link';
-import { Phone, MapPin, Shield, FileCheck2, Accessibility, ArrowRight } from 'lucide-react';
+import { Calendar, Phone, MapPin, Shield, FileCheck2, Accessibility, ArrowRight } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
 import Breadcrumbs from './Breadcrumbs';
@@ -29,24 +29,6 @@ function formatDate(raw?: string | null): string | null {
     month: 'long',
     day: 'numeric',
   });
-}
-
-function SolidCalendarIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M7 1.5a1.1 1.1 0 0 1 1.1 1.1V4h7.8V2.6a1.1 1.1 0 0 1 2.2 0V4H18.5A3.5 3.5 0 0 1 22 7.5v11a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 18.5v-11A3.5 3.5 0 0 1 5.5 4h.4V2.6A1.1 1.1 0 0 1 7 1.5ZM4.2 9.5v8.8c0 .83.67 1.5 1.5 1.5h12.6c.83 0 1.5-.67 1.5-1.5V9.5H4.2Z"
-      />
-      <rect x="6.6" y="11.4" width="2.6" height="2.4" rx="0.7" />
-      <rect x="10.7" y="11.4" width="2.6" height="2.4" rx="0.7" />
-      <rect x="14.8" y="11.4" width="2.6" height="2.4" rx="0.7" />
-      <rect x="6.6" y="15.6" width="2.6" height="2.4" rx="0.7" />
-      <rect x="10.7" y="15.6" width="2.6" height="2.4" rx="0.7" />
-      <rect x="14.8" y="15.6" width="2.6" height="2.4" rx="0.7" opacity="0.65" />
-    </svg>
-  );
 }
 
 export default function LegalPageView({
@@ -85,19 +67,12 @@ export default function LegalPageView({
             )}
 
             {displayDate && (
-              <div className="mt-2 inline-flex max-w-full items-center gap-3.5 rounded-full border border-slate-200 bg-gradient-to-r from-white to-surface py-2.5 pl-5 pr-6 shadow-xl shadow-brand-deep/20 sm:gap-4 sm:pr-7">
-                <span
-                  aria-hidden
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-b from-brand/10 to-brand/20 text-brand-dark"
-                >
-                  <SolidCalendarIcon className="h-6 w-6" />
+              <p className="flex items-center gap-2 text-sm text-white">
+                <Calendar aria-hidden className="h-4 w-4 shrink-0" />
+                <span>
+                  Effective / Last Updated: <span className="font-semibold">{displayDate}</span>
                 </span>
-                <span aria-hidden className="h-7 w-px shrink-0 bg-slate-300" />
-                <p className="flex flex-col leading-snug sm:flex-row sm:items-baseline sm:gap-2">
-                  <span className="text-sm text-slate-600 sm:text-base">Effective / Last Updated:</span>{' '}
-                  <span className="text-base font-bold text-slate-900">{displayDate}</span>
-                </p>
-              </div>
+              </p>
             )}
           </div>
         </div>
@@ -126,16 +101,22 @@ export default function LegalPageView({
                 our office directly.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div className="space-y-4 text-sm">
                 <a
                   href="tel:4694420202"
-                  className="flex items-start gap-3 rounded-xl bg-white border border-slate-200/80 p-4 hover:border-brand/50 transition-colors"
+                  aria-label="Call our office at 469-442-0202"
+                  className="group inline-flex max-w-full items-center gap-3 rounded-full border border-slate-200 bg-gradient-to-r from-white to-surface py-1.5 pl-1.5 pr-5 shadow-md shadow-brand-deep/10 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
-                  <Phone className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-slate-900">Phone</p>
-                    <p className="text-slate-600">469-442-0202</p>
-                  </div>
+                  <span
+                    aria-hidden
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-brand/10 to-brand/20 text-brand-dark transition-colors group-hover:bg-brand group-hover:text-white"
+                  >
+                    <Phone className="h-4 w-4" strokeWidth={2.25} />
+                  </span>
+                  <span aria-hidden className="h-5 w-px shrink-0 bg-slate-300" />
+                  <span className="text-slate-600">
+                    Call our office: <span className="whitespace-nowrap font-bold text-slate-900">469-442-0202</span>
+                  </span>
                 </a>
 
                 <div className="flex items-start gap-3 rounded-xl bg-white border border-slate-200/80 p-4">
