@@ -1,3 +1,5 @@
+import { DEFAULT_LEGAL_PAGES, type LegalPageData, type LegalPageSlug } from "./legalDefaults";
+
 const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL || "http://localhost:3000";
 const SITE_SLUG = process.env.NEXT_PUBLIC_SITE_SLUG || "tpp";
 
@@ -208,6 +210,33 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
 
 export const getPublicTreatments = getPublicServices;
 export const getTreatmentBySlug = getServiceBySlug;
+
+// ── Legal Pages API ──────────────────────────────────────────────
+
+export async function getLegalPageBySlug(slug: LegalPageSlug): Promise<LegalPageData> {
+  const fallback = DEFAULT_LEGAL_PAGES[slug];
+  try {
+    const res = await fetch(`${CMS_URL}/api/${SITE_SLUG}/legal-pages/${slug}`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return fallback;
+    const data = await res.json();
+    if (!data || !data.title) return fallback;
+    return {
+      slug,
+      title: data.title || fallback.title,
+      subtitle: data.subtitle ?? fallback.subtitle,
+      content: data.content || fallback.content,
+      effectiveDate: data.effectiveDate ?? fallback.effectiveDate,
+      metaTitle: data.metaTitle ?? fallback.metaTitle,
+      metaDescription: data.metaDescription ?? fallback.metaDescription,
+      updatedAt: data.updatedAt ?? null,
+    };
+  } catch (error) {
+    console.error(`Error in getLegalPageBySlug(${slug}):`, error);
+    return fallback;
+  }
+}
 
 // ── Utility ──────────────────────────────────────────────────────
 
