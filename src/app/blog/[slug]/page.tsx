@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { getPublicBlogPosts, type BlogPost } from '../../lib/api';
 import { findBlogPost, listBlogPosts } from '../../lib/cmsContent';
+import { blogPostMissing } from '../../lib/legacyRedirects';
 import { parseExcerpt } from '../../lib/blogUtils';
 import { pageMetadata, serializeJsonLd, SITE_NAME, SITE_URL } from '../../lib/seo';
 import BlogPostView from './BlogPostView';
@@ -23,7 +23,7 @@ function describe(post: BlogPost): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await findBlogPost(slug);
-  if (!post) notFound();
+  if (!post) blogPostMissing(slug);
 
   const metaTitle = post.metaTitle?.trim();
   const author = post.metaAuthor || post.authorName;
@@ -91,7 +91,7 @@ function articleSchema(post: BlogPost): unknown[] {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await findBlogPost(slug);
-  if (!post) notFound();
+  if (!post) blogPostMissing(slug);
 
   const related = (await getPublicBlogPosts()).filter((p) => p.id !== post.id).slice(0, 3);
 

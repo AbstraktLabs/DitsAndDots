@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { findService, listServices } from '../../lib/cmsContent';
+import { serviceMissing } from '../../lib/legacyRedirects';
 import { pageMetadata, plainText, truncateText } from '../../lib/seo';
 import ServiceDetailView from './ServiceDetailView';
 
@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const service = await findService(id);
-  if (!service) notFound();
+  if (!service) serviceMissing(id);
 
   const name = service.title || service.name;
   return pageMetadata({
@@ -35,6 +35,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const { id } = await params;
   const service = await findService(id);
-  if (!service) notFound();
+  if (!service) serviceMissing(id);
   return <ServiceDetailView service={service} />;
 }
