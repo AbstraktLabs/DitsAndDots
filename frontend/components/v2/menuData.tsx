@@ -40,6 +40,8 @@ export const SOCIALS: Social[] = [
       </svg>
     ),
   },
+
+
   {
     label: "LinkedIn",
     href: "https://linkedin.com",
