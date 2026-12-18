@@ -20,11 +20,10 @@ interface CapabilitiesFormProps {
   };
   onChange: (data: any) => void;
   onStartEditing?: () => void;
-  onAddService?: () => void;
   disabled?: boolean;
 }
 
-export default function CapabilitiesForm({ data, onChange, onStartEditing, onAddService, disabled = false }: CapabilitiesFormProps) {
+export default function CapabilitiesForm({ data, onChange, onStartEditing, disabled = false }: CapabilitiesFormProps) {
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
 
@@ -127,22 +126,6 @@ export default function CapabilitiesForm({ data, onChange, onStartEditing, onAdd
             </span>
           )}
         </span>
-        {!disabled && (
-          <button
-            type="button"
-            onClick={() => {
-              if (onAddService) {
-                onAddService();
-              } else {
-                if (onStartEditing) onStartEditing();
-                setIsCreatingNew(true);
-              }
-            }}
-            className="text-xs bg-brand/10 hover:bg-brand/20 text-brand px-3.5 py-1.5 rounded-full font-bold transition-all uppercase cursor-pointer"
-          >
-            + Add service
-          </button>
-        )}
       </div>
 
       <div className="flex flex-col gap-4">

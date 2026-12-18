@@ -124,13 +124,6 @@ export default function FaqForm({ data, onChange, onStartEditing, disabled = fal
         <span className="text-sm font-semibold text-neutral-500 font-mono flex items-center gap-2">
           Manage FAQ Questions ({questionsList.length})
         </span>
-        <button
-          type="button"
-          onClick={handleStartCreate}
-          className="text-xs bg-brand/10 hover:bg-brand/20 text-brand px-3.5 py-1.5 rounded-full font-bold transition-all uppercase cursor-pointer"
-        >
-          + Add QUE
-        </button>
       </div>
 
       <div className="flex flex-col gap-3">

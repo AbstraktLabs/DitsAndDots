@@ -95,13 +95,6 @@ export default function StatsForm({ data, onChange, onStartEditing, disabled = f
             These numbers are displayed underneath the client logos marquee with animated count-up effects.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleStartCreate}
-          className="text-xs font-bold font-mono tracking-wider uppercase bg-brand/10 text-brand px-3.5 py-1.5 rounded-lg hover:bg-brand hover:text-white transition-all cursor-pointer"
-        >
-          + Add Metric
-        </button>
       </div>
 
       <div className="flex flex-col gap-3">

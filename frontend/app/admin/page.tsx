@@ -605,7 +605,6 @@ export default function AdminPage() {
               data={content.capabilities}
               onChange={(newData) => updateSectionData("capabilities", newData)}
               onStartEditing={() => setIsEditing(true)}
-              onAddService={() => setShowAddServiceModal(true)}
               disabled={!isEditing}
             />
           )}
