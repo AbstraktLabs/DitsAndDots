@@ -79,34 +79,7 @@ export default function HomeV2() {
   const [status, setStatus] = useState<"loading" | "ready">("loading");
 
   useEffect(() => {
-    // 1. Instant render from client sessionStorage cache
-    const cached = sessionStorage.getItem("abstrakt_content");
-    if (cached) {
-      try {
-        const data = JSON.parse(cached);
-        if (data?.hero?.headlineLine1) setHero(data.hero);
-        if (data?.position?.statement) setPosition(data.position);
-        if (Array.isArray(data?.logos) && data.logos.length) setLogos(data.logos);
-        const cmsPillars = data?.capabilities?.pillars;
-        const pillarValues = Object.values(
-          (cmsPillars || {}) as Record<string, { title?: string; label?: string } | null>
-        );
-        if (pillarValues.some((p) => p?.title || p?.label)) setCapabilities(data.capabilities);
-        if (hasIllustratedProjects(data?.work)) setWork(data.work);
-        if (Array.isArray(data?.process?.steps) && data.process.steps.length) setProcess(data.process);
-        if (Array.isArray(data?.people?.team) && data.people.team.length) setPeople(data.people);
-        if (Array.isArray(data?.faq?.questions) && data.faq.questions.length) {
-          setFaq({ ...(data.faq || {}), questions: data.faq.questions });
-        }
-        if (Array.isArray(data?.stats) && data.stats.length) setStats(data.stats);
-        if (Array.isArray(data?.testimonials) && data.testimonials.length) setTestimonials(data.testimonials);
-        if (data?.careers?.roles || data?.careers?.title) setCareers(data.careers);
-        if (data?.contact?.email || data?.contact?.headlineLine1 || data?.contact?.skills) setContact(data.contact);
-      } catch (e) {}
-    }
-
-    // 2. Fetch fresh content in background and refresh the cache.
-    fetch(`${API_BASE}/api/content`)
+    fetch(`${API_BASE}/api/content`, { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error(`content API ${res.status}`);
         return res.json();
@@ -131,11 +104,6 @@ export default function HomeV2() {
         if (data?.careers?.roles || data?.careers?.title) setCareers(data.careers);
         if (data?.contact?.email || data?.contact?.headlineLine1 || data?.contact?.skills) setContact(data.contact);
 
-        try {
-          sessionStorage.setItem("abstrakt_content", JSON.stringify(data));
-        } catch (e) {
-          // Ignore if base64 images exceed browser 5MB storage limit.
-        }
       })
       .catch((err) => {
         console.warn("[content] fetch failed, applying static content fallback:", err);

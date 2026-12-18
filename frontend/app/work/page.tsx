@@ -41,21 +41,11 @@ export default function WorkPage() {
       }
     };
 
-    const cached = sessionStorage.getItem("ditsndots_content");
-    if (cached) {
-      try {
-        applyCms(JSON.parse(cached));
-      } catch (e) {}
-    }
-
     fetch(`${API_BASE}/api/content`, { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data) return;
         applyCms(data);
-        try {
-          sessionStorage.setItem("ditsndots_content", JSON.stringify(data));
-        } catch (e) {}
       })
       .catch(() => {});
   }, []);

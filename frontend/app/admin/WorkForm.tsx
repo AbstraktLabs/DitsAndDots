@@ -23,7 +23,6 @@ export default function WorkForm({
   disabled = false,
 }: WorkFormProps) {
   const [editingProjectIndex, setEditingProjectIndex] = useState<number | null>(null);
-  const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
   const [categoryDraft, setCategoryDraft] = useState<string>("");
@@ -85,9 +84,7 @@ export default function WorkForm({
     if (onStartEditing) onStartEditing();
     const list = [...projectsList];
 
-    if (isCreatingNew) {
-      list.push(updatedProject);
-    } else if (editingProjectIndex !== null) {
+    if (editingProjectIndex !== null) {
       list[editingProjectIndex] = {
         ...updatedProject,
         isBookmarked: Boolean(updatedProject.isBookmarked),
@@ -96,7 +93,6 @@ export default function WorkForm({
 
     onChange({ ...data, projects: list }, logosData);
     setEditingProjectIndex(null);
-    setIsCreatingNew(false);
   };
 
   const removeProject = (index: number) => {
@@ -317,16 +313,6 @@ export default function WorkForm({
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            if (onStartEditing) onStartEditing();
-            setIsCreatingNew(true);
-          }}
-          className="text-xs bg-brand/10 hover:bg-brand hover:text-white text-brand px-4 py-1.5 rounded-full font-bold transition-all uppercase cursor-pointer"
-        >
-          + Add Project
-        </button>
       </div>
 
       {/* Projects List matching /work & /work/[slug] */}
@@ -491,15 +477,14 @@ export default function WorkForm({
         </p>
       )}
 
-      {/* Modal for Editing existing project or Creating new project */}
-      {(isCreatingNew || editingProjectIndex !== null) && (
+      {/* Modal for editing an existing project */}
+      {editingProjectIndex !== null && (
         <ProjectModal
-          project={editingProjectIndex !== null ? projectsList[editingProjectIndex] : null}
+          project={projectsList[editingProjectIndex]}
           existingCategories={existingCategories}
           onSave={handleSaveModal}
           onClose={() => {
             setEditingProjectIndex(null);
-            setIsCreatingNew(false);
           }}
         />
       )}
