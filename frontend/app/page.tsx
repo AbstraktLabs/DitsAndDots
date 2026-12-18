@@ -92,13 +92,6 @@ export default function Home() {
       if (data?.contact?.email || data?.contact?.headlineLine1 || data?.contact?.skills) setContact(data.contact);
     };
 
-    const cached = sessionStorage.getItem("ditsndots_content");
-    if (cached) {
-      try {
-        applyCmsData(JSON.parse(cached));
-      } catch (e) {}
-    }
-
     fetch(`${API_BASE}/api/content`, { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error(`content API ${res.status}`);
@@ -106,9 +99,6 @@ export default function Home() {
       })
       .then((data) => {
         applyCmsData(data);
-        try {
-          sessionStorage.setItem("ditsndots_content", JSON.stringify(data));
-        } catch (e) {}
       })
       .catch((err) => {
         console.warn("[content] fetch failed, using static content fallback:", err);

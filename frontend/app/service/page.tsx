@@ -25,33 +25,13 @@ export default function ServicesPage() {
     window.scrollTo(0, 0);
     const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
-    // 1. Instant render from client sessionStorage cache
-    const cached = sessionStorage.getItem("abstrakt_content");
-    if (cached) {
-      try {
-        const parsed = JSON.parse(cached);
-        const raw = parsed?.capabilities?.pillars;
-        if (raw) {
-          const list: ServiceItem[] = Array.isArray(raw) ? raw : Object.values(raw);
-          setServices(list);
-          setLoading(false);
-        }
-      } catch (e) {}
-    }
-
-    // 2. Fetch fresh services content in background
-    fetch(`${API_BASE}/api/content`)
+    fetch(`${API_BASE}/api/content`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         const raw = data?.capabilities?.pillars;
         if (raw) {
           const list: ServiceItem[] = Array.isArray(raw) ? raw : Object.values(raw);
           setServices(list);
-          try {
-            sessionStorage.setItem("abstrakt_content", JSON.stringify(data));
-          } catch (e) {
-            // Ignore if base64 images exceed browser storage quota limit
-          }
         }
         setLoading(false);
       })
