@@ -154,13 +154,6 @@ export default function CareersForm({ data, onChange, onStartEditing, disabled =
               Roles listed inside the purple Careers callout card.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleStartCreate}
-            className="text-xs font-bold font-mono tracking-wider uppercase bg-brand/10 text-brand px-3.5 py-1.5 rounded-lg hover:bg-brand hover:text-white transition-all cursor-pointer"
-          >
-            + Add Position
-          </button>
         </div>
 
         <div className="flex flex-col gap-3">

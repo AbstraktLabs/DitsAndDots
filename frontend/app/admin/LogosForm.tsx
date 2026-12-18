@@ -53,15 +53,6 @@ export default function LogosForm({ data = [], onChange, onStartEditing, disable
         <span className="text-sm font-semibold text-neutral-500 font-mono">
           Custom Logos Roster ({data?.length || 0})
         </span>
-        {!disabled && (
-          <button
-            type="button"
-            onClick={handleStartCreate}
-            className="text-xs bg-brand/10 hover:bg-brand/20 text-brand px-3.5 py-1.5 rounded-full font-bold transition-all uppercase cursor-pointer"
-          >
-            + Add Logo
-          </button>
-        )}
       </div>
 
       <div className="flex flex-col gap-4">
